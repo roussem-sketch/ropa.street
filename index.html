@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STREET DROP | Catálogo, Bot & App Móvil</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="manifest" href="manifest.json" />
+  <meta name="theme-color" content="#ff5500" />
+</head>
+<body>
+  <!-- Aviso flotante al agregar al carrito -->
+  <div class="toast" id="toastBox"></div>
+
+  <!-- Barra superior -->
+  <header class="topbar">
+    <div class="promo-strip">🔥 OFERTA VÁLIDA SOLO POR LA 1RA SEMANA 🔥</div>
+    <div class="nav-main">
+      <div class="brand">STREET<span>DROP</span></div>
+      <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Buscar baggy, sudadera, casaca, polo..." />
+      </div>
+      <button class="app-toggle-btn" id="toggleAppModeBtn" title="Vista Aplicativo Móvil">
+        📱 App
+      </button>
+      <button class="app-toggle-btn" id="downloadAppBtn" title="Descargar App">
+        ⬇️ Descargar
+      </button>
+      <button class="cart-btn" id="openCartBtn">
+        🛒 <span id="cartCount">0</span>
+      </button>
+    </div>
+    <nav class="categories" id="categoryBar">
+      <button class="cat-btn active" data-cat="all">Todo 🔥</button>
+      <button class="cat-btn" data-cat="baggy">Baggy</button>
+      <button class="cat-btn" data-cat="sudaderas">Sudaderas</button>
+      <button class="cat-btn" data-cat="casacas">Casacas</button>
+      <button class="cat-btn" data-cat="conjuntos">Conjuntos & Polos</button>
+    </nav>
+  </header>
+
+  <!-- Banner 1ra Semana -->
+  <section class="hero-banner">
+    <div>
+      <span class="badge-hot">⏳ SOLO PRIMERA SEMANA</span>
+      <h1>DROP URBANO PERÚ</h1>
+      <p>Precios de lanzamiento en Soles (S/). Después de la 1ra semana vuelven a su precio normal.</p>
+    </div>
+    <div class="timer-box">
+      <span>1ra Semana termina en</span>
+      <strong id="countdown">06d 23:59:59</strong>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <main class="container">
+    <div class="section-head">
+      <h2>🔥 Catálogo Streetwear (1ra Semana)</h2>
+      <small>Elige talla y pulsa + Agregar</small>
+    </div>
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <!-- Barra fija inferior de Carrito + Total visible -->
+  <div class="live-cart-bar" id="liveCartBar">
+    <div class="live-cart-info">
+      <span id="liveCartItemsText">Carrito vacío (0 prendas)</span>
+      <strong id="liveCartTotalText">Total: S/ 0.00</strong>
+    </div>
+    <div class="live-cart-actions">
+      <button class="btn-view-cart" id="liveOpenCartBtn">Ver carrito</button>
+      <button class="btn-wa-mini" onclick="sendCartToWhatsApp()">📲 WhatsApp</button>
+    </div>
+  </div>
+
+  <!-- Carrito lateral -->
+  <aside class="drawer" id="cartDrawer">
+    <div class="drawer-header">
+      <h2>Tu Carrito 🛒</h2>
+      <button id="closeCartBtn">✕</button>
+    </div>
+    <div class="drawer-body" id="cartItems"></div>
+    <div class="drawer-footer">
+      <div class="total-row">
+        <span>Total a pagar:</span>
+        <strong id="cartTotal">S/ 0.00</strong>
+      </div>
+      <button class="checkout-btn" id="whatsappCartBtn">
+        📲 Enviar Pedido a WhatsApp
+      </button>
+    </div>
+  </aside>
+
+  <!-- Botón flotante del Bot -->
+  <button class="bot-fab" id="toggleBotBtn">🤖 Bot</button>
+
+  <!-- Ventana del Bot -->
+  <section class="bot-window" id="botWindow">
+    <div class="bot-header">
+      <div>
+        <strong>Asistente StreetDrop 🤖</strong>
+        <small>En línea • Respuesta inmediata</small>
+      </div>
+      <button id="closeBotBtn">✕</button>
+    </div>
+    <div class="bot-messages" id="botMessages">
+      <div class="msg bot">
+        ¡Hola! 👋 Soy el bot de <b>StreetDrop</b>. Los precios en oferta son <b>solo por la 1ra semana</b>. ¿En qué te ayudo?
+      </div>
+    </div>
+    <div class="quick-replies">
+      <button onclick="sendQuickReply('¿Qué tallas tienen?')">📏 Tallas</button>
+      <button onclick="sendQuickReply('¿Cuánto dura la oferta?')">⏳ 1ra Semana</button>
+      <button onclick="sendQuickReply('¿Hacen envíos?')">🚚 Envíos</button>
+      <button onclick="sendQuickReply('Recomiéndame un outfit')">🔥 Outfit</button>
+    </div>
+    <form class="bot-input" id="botForm">
+      <input type="text" id="botText" placeholder="Escribe tu consulta..." required />
+      <button type="submit">➤</button>
+    </form>
+  </section>
+
+  <script src="app.js"></script>
+</body>
+</html>

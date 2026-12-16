@@ -1,0 +1,9 @@
+{
+  "name": "STREET DROP - Moda Urbana",
+  "short_name": "StreetDrop",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#0f0f12",
+  "theme_color": "#ff5500",
+  "orientation": "portrait"
+}
